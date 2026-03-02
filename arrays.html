@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array Methods - Part 1</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Array Methods - Part 1 Demo</h2>
+
+<button onclick="addItem()">Push (Add End)</button>
+<button onclick="removeLast()">Pop (Remove End)</button>
+<button onclick="addStart()">Unshift (Add Start)</button>
+<button onclick="removeFirst()">Shift (Remove Start)</button>
+<button onclick="sliceArray()">Slice (Copy)</button>
+<button onclick="spliceArray()">Splice (Modify)</button>
+
+<div id="output"></div>
+
+<script>
+
+let fruits = ["Apple", "Banana", "Mango"];
+
+function displayArray(message) {
+    document.getElementById("output").innerHTML =
+        "<b>" + message + "</b><br>Current Array: " + fruits.join(", ");
+}
+
+// push()
+function addItem() {
+    let item = prompt("Enter fruit to add at end:");
+    fruits.push(item);
+    displayArray("After push()");
+}
+
+// pop()
+function removeLast() {
+    let removed = fruits.pop();
+    displayArray("Removed: " + removed);
+}
+
+// unshift()
+function addStart() {
+    let item = prompt("Enter fruit to add at beginning:");
+    fruits.unshift(item);
+    displayArray("After unshift()");
+}
+
+// shift()
+function removeFirst() {
+    let removed = fruits.shift();
+    displayArray("Removed: " + removed);
+}
+
+// slice()
+function sliceArray() {
+    let newArray = fruits.slice(0, 2);
+    document.getElementById("output").innerHTML =
+        "<b>Result of slice(0,2):</b><br>" +
+        newArray.join(", ") +
+        "<br><br>Original Array: " +
+        fruits.join(", ");
+}
+
+// splice()
+function spliceArray() {
+    fruits.splice(1, 1, "Orange");
+    displayArray("After splice(1,1,'Orange')");
+}
+
+</script>
+
+</body>
+</html>
